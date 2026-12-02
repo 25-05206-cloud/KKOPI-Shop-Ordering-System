@@ -1,9 +1,6 @@
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-// ================= SHOP MANAGEMENT CONTROLLER =================
 // SHOP MANAGEMENT CONTROLLER: holds the data and performs the shop operations
 public class ShopManagement {
 
@@ -57,8 +54,8 @@ public class ShopManagement {
 
         for (int attempt = 1; attempt <= MAX_LOGIN_ATTEMPTS; attempt++) {
 
-            String username = readText(input, "Username: ");
-            String password = readText(input, "Password: ");
+            String username = InputHelper.readText(input, "Username: ");
+            String password = InputHelper.readPassword(input, "Password: ");
 
             User user = authenticate(username, password);
 
@@ -97,7 +94,7 @@ public class ShopManagement {
 
         System.out.println("\n========== KKOPI CUSTOMER ORDER ==========");
 
-        String customerName = readText(input, "Enter your name: ");
+        String customerName = InputHelper.readText(input, "Enter your name: ");
         Order order = new Order(nextOrderId, customerName);
 
         displayProducts();
@@ -106,7 +103,7 @@ public class ShopManagement {
 
         while (ordering) {
 
-            int productId = readInt(input,
+            int productId = InputHelper.readInt(input,
                     "\nEnter Product ID (0 to finish order): ", 0, MAX_ID);
 
             if (productId == 0) {
@@ -126,7 +123,7 @@ public class ShopManagement {
                 continue;
             }
 
-            int quantity = readInt(input, "Enter quantity: ", 1, 1000);
+            int quantity = InputHelper.readInt(input, "Enter quantity: ", 1, 1000);
             int alreadyInOrder = order.getQuantityOf(productId);
 
             if (alreadyInOrder + quantity > selected.getStock()) {
@@ -151,7 +148,7 @@ public class ShopManagement {
         System.out.println("\n[1] Place order");
         System.out.println("[2] Cancel order");
 
-        int confirm = readInt(input, "Choose: ", 1, 2);
+        int confirm = InputHelper.readInt(input, "Choose: ", 1, 2);
 
         if (confirm == 2) {
             System.out.println("Order cancelled.");
@@ -221,7 +218,7 @@ public class ShopManagement {
             return;
         }
 
-        int id = readInt(input, "\nEnter Order # to start preparing (0 to go back): ", 0, MAX_ID);
+        int id = InputHelper.readInt(input, "\nEnter Order # to start preparing (0 to go back): ", 0, MAX_ID);
 
         if (id == 0) {
             return;
@@ -248,7 +245,7 @@ public class ShopManagement {
             return;
         }
 
-        int id = readInt(input, "\nEnter Order # to complete and pay (0 to go back): ", 0, MAX_ID);
+        int id = InputHelper.readInt(input, "\nEnter Order # to complete and pay (0 to go back): ", 0, MAX_ID);
 
         if (id == 0) {
             return;
@@ -270,7 +267,7 @@ public class ShopManagement {
 
         String paymentMethod = readPaymentMethod(input);
         double total = order.computeTotal();
-        double amountPaid = readDouble(input, "Enter amount paid: ", 0);
+        double amountPaid = InputHelper.readDouble(input, "Enter amount paid: ", 0);
 
         if (amountPaid < total) {
             System.out.println("Insufficient payment. Transaction was not recorded.");
@@ -326,7 +323,7 @@ public class ShopManagement {
         System.out.println("[1] Cash");
         System.out.println("[2] GCash (recorded manually)");
 
-        int choice = readInt(input, "Choose payment method: ", 1, 2);
+        int choice = InputHelper.readInt(input, "Choose payment method: ", 1, 2);
 
         return choice == 1 ? "Cash" : "GCash";
     }
@@ -346,7 +343,7 @@ public class ShopManagement {
             System.out.println("[4] Delete Product");
             System.out.println("[5] Back");
 
-            int choice = readInt(input, "Choose: ", 1, 5);
+            int choice = InputHelper.readInt(input, "Choose: ", 1, 5);
 
             switch (choice) {
                 case 1:
@@ -373,18 +370,18 @@ public class ShopManagement {
         System.out.println("\nSelect Product Type:");
         System.out.println("[1] Drink");
         System.out.println("[2] Snack");
-        int typeChoice = readInt(input, "Choice: ", 1, 2);
+        int typeChoice = InputHelper.readInt(input, "Choice: ", 1, 2);
 
-        String name = readText(input, "Enter product name: ");
-        double price = readDouble(input, "Enter product price (PHP): ", 0.01);
-        int stock = readInt(input, "Enter starting stock: ", 0, 100000);
+        String name = InputHelper.readText(input, "Enter product name: ");
+        double price = InputHelper.readDouble(input, "Enter product price (PHP): ", 0.01);
+        int stock = InputHelper.readInt(input, "Enter starting stock: ", 0, 100000);
 
         if (typeChoice == 1) {
             System.out.print("Enter drink size (Regular / Large, blank = Regular): ");
             String size = input.nextLine();
             products.add(new Drink(nextProductId++, name, price, stock, size));
         } else {
-            int baked = readInt(input, "Freshly baked? [1] Yes  [2] No: ", 1, 2);
+            int baked = InputHelper.readInt(input, "Freshly baked? [1] Yes  [2] No: ", 1, 2);
             products.add(new Snack(nextProductId++, name, price, stock, baked == 1));
         }
 
@@ -395,7 +392,7 @@ public class ShopManagement {
 
         displayProducts();
 
-        int id = readInt(input, "Enter Product ID to update (0 to go back): ", 0, MAX_ID);
+        int id = InputHelper.readInt(input, "Enter Product ID to update (0 to go back): ", 0, MAX_ID);
 
         if (id == 0) {
             return;
@@ -408,8 +405,8 @@ public class ShopManagement {
             return;
         }
 
-        String name = readText(input, "Enter new product name: ");
-        double price = readDouble(input, "Enter new price (PHP): ", 0.01);
+        String name = InputHelper.readText(input, "Enter new product name: ");
+        double price = InputHelper.readDouble(input, "Enter new price (PHP): ", 0.01);
 
         product.setName(name);
         product.setPrice(price);
@@ -421,7 +418,7 @@ public class ShopManagement {
 
         displayProducts();
 
-        int id = readInt(input, "Enter Product ID to delete (0 to go back): ", 0, MAX_ID);
+        int id = InputHelper.readInt(input, "Enter Product ID to delete (0 to go back): ", 0, MAX_ID);
 
         if (id == 0) {
             return;
@@ -487,7 +484,7 @@ public class ShopManagement {
             System.out.println("[3] Restock a Product");
             System.out.println("[4] Back");
 
-            int choice = readInt(input, "Choose: ", 1, 4);
+            int choice = InputHelper.readInt(input, "Choose: ", 1, 4);
 
             switch (choice) {
                 case 1:
@@ -530,7 +527,7 @@ public class ShopManagement {
 
         displayProducts();
 
-        int id = readInt(input, "\nEnter Product ID to restock (0 to go back): ", 0, MAX_ID);
+        int id = InputHelper.readInt(input, "\nEnter Product ID to restock (0 to go back): ", 0, MAX_ID);
 
         if (id == 0) {
             return;
@@ -543,7 +540,7 @@ public class ShopManagement {
             return;
         }
 
-        int quantity = readInt(input, "Enter quantity to add: ", 1, 100000);
+        int quantity = InputHelper.readInt(input, "Enter quantity to add: ", 1, 100000);
 
         product.addStock(quantity);
 
@@ -613,7 +610,7 @@ public class ShopManagement {
             System.out.println("[3] Remove Employee Account");
             System.out.println("[4] Back");
 
-            int choice = readInt(input, "Choose: ", 1, 4);
+            int choice = InputHelper.readInt(input, "Choose: ", 1, 4);
 
             switch (choice) {
                 case 1:
@@ -643,7 +640,7 @@ public class ShopManagement {
 
     private void addEmployee(Scanner input) {
 
-        String username = readText(input, "Enter new employee username: ");
+        String username = InputHelper.readText(input, "Enter new employee username: ");
 
         if (findUser(username) != null) {
             System.out.println("That username already exists.");
@@ -653,7 +650,7 @@ public class ShopManagement {
         String password;
 
         while (true) {
-            password = readText(input, "Enter password (at least 4 characters): ");
+            password = InputHelper.readPassword(input, "Enter password (at least 4 characters): ");
             if (password.length() >= 4) {
                 break;
             }
@@ -668,7 +665,7 @@ public class ShopManagement {
 
         displayAccounts();
 
-        String username = readText(input, "Enter employee username to remove: ");
+        String username = InputHelper.readText(input, "Enter employee username to remove: ");
         User user = findUser(username);
 
         if (user == null) {
@@ -722,570 +719,5 @@ public class ShopManagement {
             }
         }
         return count;
-    }
-
-    // ---------------- INPUT VALIDATION (Exception Handling) ----------------
-
-    public static int readInt(Scanner input, String prompt, int min, int max) {
-
-        while (true) {
-
-            System.out.print(prompt);
-            String value = input.nextLine();
-
-            try {
-                int number = Integer.parseInt(value.trim());
-
-                if (number >= min && number <= max) {
-                    return number;
-                }
-
-                System.out.println("Please enter a number from " + min + " to " + max + ".");
-
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a whole number.");
-            }
-        }
-    }
-
-    public static double readDouble(Scanner input, String prompt, double min) {
-
-        while (true) {
-
-            System.out.print(prompt);
-            String value = input.nextLine();
-
-            try {
-                double number = Double.parseDouble(value.trim());
-
-                if (Double.isFinite(number) && number >= min) {
-                    return number;
-                }
-
-                System.out.println("Please enter an amount of at least " + min + ".");
-
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid amount. Example: 99.50");
-            }
-        }
-    }
-
-    public static String readText(Scanner input, String prompt) {
-
-        while (true) {
-
-            System.out.print(prompt);
-            String value = input.nextLine().trim();
-
-            if (!value.isEmpty()) {
-                return value;
-            }
-
-            System.out.println("This field cannot be empty.");
-        }
-    }
-}
-
-// ================= PRODUCT CLASSES (Abstraction, Inheritance) =================
-// ABSTRACT PARENT CLASS (Abstraction + Inheritance base)
-abstract class MenuProduct {
-
-    public static final int LOW_STOCK_LEVEL = 10;
-
-    // Encapsulation: all attributes are private
-    private final int id;
-    private String name;
-    private double price;
-    private int stock;
-
-    public MenuProduct(int id, String name, double price, int stock) {
-        if (stock < 0) {
-            throw new IllegalArgumentException("Stock cannot be negative.");
-        }
-        this.id = id;
-        setName(name);
-        setPrice(price);
-        this.stock = stock;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public int getStock() {
-        return stock;
-    }
-
-    // Setters validate values so the data stays correct
-    public final void setName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Product name cannot be empty.");
-        }
-        this.name = name.trim();
-    }
-
-    public final void setPrice(double price) {
-        if (!(price > 0)) {
-            throw new IllegalArgumentException("Price must be greater than zero.");
-        }
-        this.price = price;
-    }
-
-    public void addStock(int quantity) {
-        if (quantity <= 0) {
-            throw new IllegalArgumentException("Quantity to add must be positive.");
-        }
-        stock += quantity;
-    }
-
-    public void reduceStock(int quantity) throws InsufficientStockException {
-        if (quantity > stock) {
-            throw new InsufficientStockException(name, stock, quantity);
-        }
-        stock -= quantity;
-    }
-
-    public boolean isLowStock() {
-        return stock <= LOW_STOCK_LEVEL;
-    }
-
-    // Abstract methods: each subclass gives its own version (Polymorphism)
-    public abstract String getCategoryType();
-
-    public abstract String getDetails();
-}
-
-// SUBCLASS: DRINK
-class Drink extends MenuProduct {
-
-    private String size;
-
-    public Drink(int id, String name, double price, int stock, String size) {
-        super(id, name, price, stock);
-        setSize(size);
-    }
-
-    public String getSize() {
-        return size;
-    }
-
-    public final void setSize(String size) {
-        this.size = (size == null || size.trim().isEmpty()) ? "Regular" : size.trim();
-    }
-
-    @Override
-    public String getCategoryType() {
-        return "Drink";
-    }
-
-    @Override
-    public String getDetails() {
-        return "Size: " + size;
-    }
-}
-
-// SUBCLASS: SNACK
-class Snack extends MenuProduct {
-
-    private boolean freshlyBaked;
-
-    public Snack(int id, String name, double price, int stock, boolean freshlyBaked) {
-        super(id, name, price, stock);
-        this.freshlyBaked = freshlyBaked;
-    }
-
-    public boolean isFreshlyBaked() {
-        return freshlyBaked;
-    }
-
-    @Override
-    public String getCategoryType() {
-        return "Snack";
-    }
-
-    @Override
-    public String getDetails() {
-        return freshlyBaked ? "Freshly baked" : "Pre-packed";
-    }
-}
-
-// ================= ORDER CLASSES =================
-// Possible stages of a customer order (Order Management feature)
-enum OrderStatus {
-    PENDING("Pending"),
-    PREPARING("Preparing"),
-    COMPLETED("Completed");
-
-    private final String label;
-
-    OrderStatus(String label) {
-        this.label = label;
-    }
-
-    @Override
-    public String toString() {
-        return label;
-    }
-}
-
-// Custom exception used by Exception Handling (thrown when stock is not enough)
-class InsufficientStockException extends Exception {
-
-    private static final long serialVersionUID = 1L;
-
-    public InsufficientStockException(String productName, int available, int requested) {
-        super("Not enough stock for " + productName
-                + ". Available: " + available + ", requested: " + requested + ".");
-    }
-}
-
-// One product and its quantity inside an order
-class OrderItem {
-
-    private final MenuProduct product;
-    private int quantity;
-
-    public OrderItem(MenuProduct product, int quantity) {
-        this.product = product;
-        this.quantity = quantity;
-    }
-
-    public MenuProduct getProduct() {
-        return product;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void addQuantity(int amount) {
-        quantity += amount;
-    }
-
-    public double getSubtotal() {
-        return product.getPrice() * quantity;
-    }
-}
-
-// A customer order with a status (Pending -> Preparing -> Completed)
-class Order {
-
-    private final int id;
-    private final String customerName;
-    private final ArrayList<OrderItem> items = new ArrayList<OrderItem>();
-    private OrderStatus status = OrderStatus.PENDING;
-
-    public Order(int id, String customerName) {
-        this.id = id;
-        this.customerName = customerName;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public String getCustomerName() {
-        return customerName;
-    }
-
-    public OrderStatus getStatus() {
-        return status;
-    }
-
-    public ArrayList<OrderItem> getItems() {
-        return new ArrayList<OrderItem>(items);
-    }
-
-    public boolean isEmpty() {
-        return items.isEmpty();
-    }
-
-    public int getQuantityOf(int productId) {
-        for (OrderItem item : items) {
-            if (item.getProduct().getId() == productId) {
-                return item.getQuantity();
-            }
-        }
-        return 0;
-    }
-
-    public boolean containsProduct(int productId) {
-        return getQuantityOf(productId) > 0;
-    }
-
-    public void addItem(MenuProduct product, int quantity) {
-        for (OrderItem item : items) {
-            if (item.getProduct().getId() == product.getId()) {
-                item.addQuantity(quantity);
-                return;
-            }
-        }
-        items.add(new OrderItem(product, quantity));
-    }
-
-    public double computeTotal() {
-        double total = 0;
-        for (OrderItem item : items) {
-            total += item.getSubtotal();
-        }
-        return total;
-    }
-
-    public void markPreparing() {
-        if (status != OrderStatus.PENDING) {
-            throw new IllegalStateException("Only pending orders can be prepared.");
-        }
-        status = OrderStatus.PREPARING;
-    }
-
-    public void markCompleted() {
-        if (status != OrderStatus.PREPARING) {
-            throw new IllegalStateException("Only orders being prepared can be completed.");
-        }
-        status = OrderStatus.COMPLETED;
-    }
-}
-
-// ================= TRANSACTION AND RECEIPT =================
-// Record of a completed sale
-class SalesTransaction {
-
-    private static final DateTimeFormatter FORMAT =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-
-    private final int id;
-    private final Order order;
-    private final double totalAmount;
-    private final String paymentMethod;
-    private final double amountPaid;
-    private final LocalDateTime dateTime;
-
-    public SalesTransaction(int id, Order order, String paymentMethod, double amountPaid) {
-        this.id = id;
-        this.order = order;
-        this.totalAmount = order.computeTotal();
-        this.paymentMethod = paymentMethod;
-        this.amountPaid = amountPaid;
-        this.dateTime = LocalDateTime.now();
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public Order getOrder() {
-        return order;
-    }
-
-    public double getTotalAmount() {
-        return totalAmount;
-    }
-
-    public String getPaymentMethod() {
-        return paymentMethod;
-    }
-
-    public double getAmountPaid() {
-        return amountPaid;
-    }
-
-    public String getDateTimeText() {
-        return dateTime.format(FORMAT);
-    }
-
-    public double computeChange() {
-        return amountPaid - totalAmount;
-    }
-}
-
-// Generates the itemized receipt of a transaction
-class Receipt {
-
-    private final SalesTransaction transaction;
-
-    public Receipt(SalesTransaction transaction) {
-        this.transaction = transaction;
-    }
-
-    public void generateReceipt() {
-        Order order = transaction.getOrder();
-
-        System.out.println("\n========== OFFICIAL RECEIPT ==========");
-        System.out.println("KKOPI SHOP");
-        System.out.println("Transaction ID: " + transaction.getId()
-                + " | Order #" + order.getId());
-        System.out.println("Customer: " + order.getCustomerName());
-        System.out.println("Date: " + transaction.getDateTimeText());
-        System.out.println("----------------------------------------------");
-
-        for (OrderItem item : order.getItems()) {
-            System.out.printf("%-25s x%-3d PHP %8.2f%n",
-                    item.getProduct().getName(),
-                    item.getQuantity(),
-                    item.getSubtotal());
-        }
-
-        System.out.println("----------------------------------------------");
-        System.out.printf("TOTAL: PHP %.2f%n", transaction.getTotalAmount());
-        System.out.println("Payment method: " + transaction.getPaymentMethod());
-        System.out.printf("Amount paid: PHP %.2f%n", transaction.getAmountPaid());
-        System.out.printf("Change: PHP %.2f%n", transaction.computeChange());
-        System.out.println("Thank you for visiting KKOPI!");
-    }
-}
-
-// ================= USER CLASSES (Abstraction, Inheritance, Polymorphism) =================
-// ABSTRACT BASE CLASS for staff accounts (Abstraction + Inheritance)
-abstract class User {
-
-    private final String username;
-    private final String password;   // private: only checked, never shown
-    private final String role;
-
-    public User(String username, String password, String role) {
-        this.username = username;
-        this.password = password;
-        this.role = role;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public String getRole() {
-        return role;
-    }
-
-    public boolean checkPassword(String attempt) {
-        return password.equals(attempt);
-    }
-
-    // Each role shows its own menu (Polymorphism)
-    public abstract void showMenu(Scanner input, ShopManagement shop);
-}
-
-// Administrator / Shop Owner: manages products, inventory, sales, accounts
-class Admin extends User {
-
-    public Admin(String username, String password) {
-        super(username, password, "Admin");
-    }
-
-    @Override
-    public void showMenu(Scanner input, ShopManagement shop) {
-
-        boolean loggedIn = true;
-
-        while (loggedIn) {
-
-            System.out.println("\n========== ADMIN MENU (" + getUsername() + ") ==========");
-            System.out.println("[1] Manage Products");
-            System.out.println("[2] Inventory Management");
-            System.out.println("[3] Sales Report");
-            System.out.println("[4] View Transactions");
-            System.out.println("[5] Manage Accounts");
-            System.out.println("[6] Logout");
-
-            int choice = ShopManagement.readInt(input, "Enter your choice: ", 1, 6);
-
-            switch (choice) {
-                case 1:
-                    manageMenu(input, shop);
-                    break;
-                case 2:
-                    manageInventory(input, shop);
-                    break;
-                case 3:
-                    viewSales(shop);
-                    break;
-                case 4:
-                    shop.displayTransactions();
-                    break;
-                case 5:
-                    manageAccounts(input, shop);
-                    break;
-                case 6:
-                    System.out.println("Logged out.");
-                    loggedIn = false;
-                    break;
-            }
-        }
-    }
-
-    public void manageMenu(Scanner input, ShopManagement shop) {
-        shop.manageProducts(input);
-    }
-
-    public void manageInventory(Scanner input, ShopManagement shop) {
-        shop.manageInventory(input);
-    }
-
-    public void viewSales(ShopManagement shop) {
-        shop.displaySalesReport();
-    }
-
-    public void manageAccounts(Scanner input, ShopManagement shop) {
-        shop.manageAccounts(input);
-    }
-}
-
-// Employee (Cashier/Barista): processes orders and payments
-class Employee extends User {
-
-    public Employee(String username, String password) {
-        super(username, password, "Employee");
-    }
-
-    @Override
-    public void showMenu(Scanner input, ShopManagement shop) {
-
-        boolean loggedIn = true;
-
-        while (loggedIn) {
-
-            System.out.println("\n========== EMPLOYEE MENU (" + getUsername() + ") ==========");
-            System.out.println("[1] View Orders");
-            System.out.println("[2] Update Order Status (Pending -> Preparing)");
-            System.out.println("[3] Process Payment (Preparing -> Completed)");
-            System.out.println("[4] Logout");
-
-            int choice = ShopManagement.readInt(input, "Enter your choice: ", 1, 4);
-
-            switch (choice) {
-                case 1:
-                    viewOrders(shop);
-                    break;
-                case 2:
-                    updateOrderStatus(input, shop);
-                    break;
-                case 3:
-                    processPayment(input, shop);
-                    break;
-                case 4:
-                    System.out.println("Logged out.");
-                    loggedIn = false;
-                    break;
-            }
-        }
-    }
-
-    public void viewOrders(ShopManagement shop) {
-        shop.displayActiveOrders();
-    }
-
-    public void updateOrderStatus(Scanner input, ShopManagement shop) {
-        shop.updateOrderStatus(input);
-    }
-
-    public void processPayment(Scanner input, ShopManagement shop) {
-        shop.processPayment(input);
     }
 }

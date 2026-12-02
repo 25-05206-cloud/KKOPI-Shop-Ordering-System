@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 // MAIN CLASS: entry point and main menu
-class Kkopimain {
+public class Kkopimain {
 
     public static void main(String[] args) {
 
@@ -21,7 +21,7 @@ class Kkopimain {
             System.out.println("[2] Staff Login");
             System.out.println("[3] Exit");
 
-            int choice = ShopManagement.readInt(input, "Enter your choice: ", 1, 3);
+            int choice = InputHelper.readInt(input, "Enter your choice: ", 1, 3);
 
             switch (choice) {
 
